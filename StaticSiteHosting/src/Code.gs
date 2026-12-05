@@ -6,9 +6,8 @@ const SPREADSHEET_ID = '1O0Qlrt9C6AOu2P-BwKJMYdoIGbLFbeY45wDAFprTZ_w';
  */
 function doGet() {
   const today = new Date();
-
   const isVisible = (val) => val === true || String(val).toUpperCase() === 'TRUE';
-
+  
   const presidents = getSheetData('部長').filter(r => isVisible(r['表示']));
 
   const schedules = getSheetData('予定')
